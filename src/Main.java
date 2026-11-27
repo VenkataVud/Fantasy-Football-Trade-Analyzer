@@ -33,6 +33,19 @@ public class Main {
         } catch (IOException e) {
             IO.println("Error reading CSV file.");
         }
+        IO.print("Enter a player name: ");
+        String name = IO.readln();
+
+        Player player = findPlayer(players, name);
+
+        if (player != null) {
+            IO.println("Player: " + player.getName());
+            IO.println("Position: " + player.getPosition());
+            IO.println("Total Fantasy Points: $.2f" + player.getFantasyPoints());
+            IO.println("Average Fantasy Points: " + player.getAveragePoints());
+        } else {
+            IO.println("Player not found.");
+        }
     }
 
     /**
@@ -60,4 +73,18 @@ public class Main {
         values.add(current);
         return values.toArray(new String[0]);
     }
+
+    // Searches the ArrayList for a player by name.
+    public static Player findPlayer(ArrayList<Player> players, String name) {
+        for (int i = 0; i < players.size(); i++) {
+            Player player = players.get(i);
+
+            if (player.getName().equalsIgnoreCase(name.trim())) {
+                return player;
+            }
+        }
+
+        return null;
+    }
+
 }
