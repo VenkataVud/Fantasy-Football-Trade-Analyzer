@@ -1,24 +1,78 @@
-# Fantasy-Football-Trade-Analyzer
-
 # Fantasy Football Trade Analyzer
 
-## Project Goal
+A Java program that helps users decide whether a fantasy football trade is worth accepting.
 
-This project is a Java program that helps fantasy football players evaluate trades. Users can compare players using their season statistics to determine which side of a trade has more value.
+## The Problem
 
-## MVP Scope
+Fantasy football players sometimes have trouble deciding if a trade is fair. This program compares players' average fantasy points per game to help users make better decisions.
 
-The program will load NFL player statistics from a CSV file. Users will enter players on both sides of a trade, and the program will calculate their fantasy values and recommend which side is better.
+## How It Works
+
+The program loads NFL player statistics from a CSV file. Users enter the players they are giving away and receiving. The program calculates each side's fantasy points per game and recommends whether to accept the trade.
+
+![System Diagram](docs/Flowchart.png)
 
 ## Tech Stack
 
-The project will use Java, Scanner for user input, BufferedReader for reading CSV files, and ArrayList for storing player data. I will use VS Code to write the code and GitHub to track progress. Player statistics will come from the nflverse dataset.
+- Java
+- BufferedReader and ArrayList
+- NFL statistics CSV from nflverse
+- VS Code and GitHub
 
-## Future Plans
+## How to Run
 
-In the future, I would like to add automatic stat updates, recent player performance analysis, and different fantasy scoring formats. I may also create an HTML/CSS interface to make the program easier to use.
+1. Install Java JDK 25 or newer.
+2. Open Terminal and run:
 
-DO: Essential features for your MVP (loading CSV stats, comparing players, calculating trade values).
-SCHEDULE: Features to add later (live NFL stats, HTML/CSS interface).
-DELEGATE: Tools you'll use instead of building from scratch (BufferedReader, Scanner).
-DELETE: Features you won't include (mobile app, AI predictions).
+```bash
+git clone https://github.com/VenkataVud/Fantasy-Football-Trade-Analyzer.git
+cd Fantasy-Football-Trade-Analyzer
+mkdir -p out
+javac -d out src/*.java
+java -cp out Main
+```
+
+Make sure `data/player_stats.csv` is included in the project.
+
+## Example Input and Output
+
+```text
+Loaded 1842 players.
+=== Fantasy Football Trade Analyzer ===
+How many players are you giving away? 1
+Enter player name: Malik Nabers
+Malik Nabers added!
+
+How many players are you receiving? 1
+Enter player name: Jaxson Dart
+Jaxson Dart added!
+
+=== Trade Results ===
+You Give:
+Malik Nabers (WR): 15.57 PPG
+Total: 15.57 PPG
+
+You Receive:
+Jaxson Dart (QB): 18.20 PPG
+Total: 18.20 PPG
+
+Recommendation: Accept the trade!
+```
+
+Example values are illustrative and may differ from the actual CSV data.
+
+## Roadmap
+
+- [x] Load NFL player statistics
+- [x] Create Player class
+- [x] Allow users to select players
+- [x] Calculate trade values
+- [x] Display trade recommendations
+- [x] Add input validation and duplicate checking
+- [ ] Add different fantasy scoring formats
+- [ ] Automatically update NFL statistics
+- [ ] Create a website interface
+
+## Demo
+
+Video walkthrough:

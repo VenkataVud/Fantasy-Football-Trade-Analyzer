@@ -40,14 +40,27 @@ public class Main {
 
         IO.println("=== Fantasy Football Trade Analyzer ===");
 
-        double giving = getSideValue(players, "you giving away");
-        double receiving = getSideValue(players, "you receiving");
+        ArrayList<Player> selectedPlayers = new ArrayList<>();
+        ArrayList<Player> givingPlayers = new ArrayList<>();
+        ArrayList<Player> receivingPlayers = new ArrayList<>();
 
+        double giving = getSideValue(players, "you giving away",
+                selectedPlayers, givingPlayers);
+
+        double receiving = getSideValue(players, "you receiving",
+                selectedPlayers, receivingPlayers);
         IO.println();
         IO.println("=== Trade Results ===");
 
-        IO.println(String.format("You Give: %.2f PPG", giving));
-        IO.println(String.format("You Receive: %.2f PPG", receiving));
+        IO.println("You Give:");
+        printPlayers(givingPlayers);
+        IO.println(String.format("Total: %.2f PPG", giving));
+
+        IO.println();
+
+        IO.println("You Receive:");
+        printPlayers(receivingPlayers);
+        IO.println(String.format("Total: %.2f PPG", receiving));
 
         if (receiving > giving) {
             IO.println("Recommendation: Accept the trade!");
@@ -55,6 +68,18 @@ public class Main {
             IO.println("Recommendation: Reject the trade!");
         } else {
             IO.println("Recommendation: The trade is even!");
+        }
+    }
+
+    /** Displays each player's name, position, and average fantasy points. */
+    public static void printPlayers(ArrayList<Player> sidePlayers) {
+        for (int i = 0; i < sidePlayers.size(); i++) {
+            Player player = sidePlayers.get(i);
+
+            IO.println(String.format("%s (%s): %.2f PPG",
+                    player.getName(),
+                    player.getPosition(),
+                    player.getAveragePoints()));
         }
     }
 
@@ -84,12 +109,28 @@ public class Main {
         return values.toArray(new String[0]);
     }
 
-    // Searches the ArrayList for a player by name.
+    /** Removes punctuation and spaces to make player names easier to match. */
+    public static String cleanName(String name) {
+        String cleaned = name.toLowerCase().trim();
+
+        cleaned = cleaned.replace("'", "");
+        cleaned = cleaned.replace(".", "");
+        cleaned = cleaned.replace(" ", "");
+        cleaned = cleaned.replace("-", "");
+
+        if (cleaned.endsWith("jr")) {
+            cleaned = cleaned.substring(0, cleaned.length() - 2);
+        }
+
+        return cleaned;
+    }
+
+    /** Searches the ArrayList for a player by name. */
     public static Player findPlayer(ArrayList<Player> players, String name) {
         for (int i = 0; i < players.size(); i++) {
             Player player = players.get(i);
 
-            if (player.getName().equalsIgnoreCase(name.trim())) {
+            if (cleanName(player.getName()).equals(cleanName(name))) {
                 return player;
             }
         }
@@ -97,10 +138,30 @@ public class Main {
         return null;
     }
 
-    // Gets players on one side of a trade and calculates their total value.
-    public static double getSideValue(ArrayList<Player> players, String side) {
-        IO.print("How many players are " + side + "? ");
-        int count = Integer.parseInt(IO.readln());
+    /** Keeps asking until the user enters a valid number of players. */
+    public static int getPlayerCount(String side) {
+        while (true) {
+            IO.print("How many players are " + side + "? ");
+            String input = IO.readln();
+
+            try {
+                int count = Integer.parseInt(input);
+
+                if (count > 0 && count <= 10) {
+                    return count;
+                } else {
+                    IO.println("Please enter a number between 1 and 10.");
+                }
+            } catch (NumberFormatException e) {
+                IO.println("Invalid input. Please enter a whole number.");
+            }
+        }
+    }
+
+    /** Gets players on one side of a trade and calculates their total value. */
+    public static double getSideValue(ArrayList<Player> players, String side,
+            ArrayList<Player> selectedPlayers, ArrayList<Player> sidePlayers) {
+        int count = getPlayerCount(side);
 
         double total = 0;
         int added = 0;
@@ -111,13 +172,17 @@ public class Main {
 
             Player player = findPlayer(players, name);
 
-            if (player != null) {
+            if (player == null) {
+                IO.println("Player not found. Try again.");
+            } else if (selectedPlayers.contains(player)) {
+                IO.println("Player already selected. Try another.");
+            } else {
+                selectedPlayers.add(player);
+                sidePlayers.add(player);
                 total += player.getAveragePoints();
                 added++;
 
                 IO.println(player.getName() + " added!");
-            } else {
-                IO.println("Player not found. Try again.");
             }
         }
 
