@@ -20,9 +20,10 @@ public class Main {
                 String name = data[2];
                 String position = data[3];
                 int games = Integer.parseInt(data[9]);
-                double points = Double.parseDouble(data[data.length - 1]);
+                double standardPoints = Double.parseDouble(data[data.length - 2]);
+                double pprPoints = Double.parseDouble(data[data.length - 1]);
 
-                Player player = new Player(name, position, points, games);
+                Player player = new Player(name, position, standardPoints, pprPoints, games);
                 players.add(player);
 
                 line = reader.readLine();
@@ -39,27 +40,28 @@ public class Main {
         }
 
         IO.println("=== Fantasy Football Trade Analyzer ===");
+        int scoring = getScoringFormat();
 
         ArrayList<Player> selectedPlayers = new ArrayList<>();
         ArrayList<Player> givingPlayers = new ArrayList<>();
         ArrayList<Player> receivingPlayers = new ArrayList<>();
 
         double giving = getSideValue(players, "you giving away",
-                selectedPlayers, givingPlayers);
+                selectedPlayers, givingPlayers, scoring);
 
         double receiving = getSideValue(players, "you receiving",
-                selectedPlayers, receivingPlayers);
+                selectedPlayers, receivingPlayers, scoring);
         IO.println();
         IO.println("=== Trade Results ===");
 
         IO.println("You Give:");
-        printPlayers(givingPlayers);
+        printPlayers(givingPlayers, scoring);
         IO.println(String.format("Total: %.2f PPG", giving));
 
         IO.println();
 
         IO.println("You Receive:");
-        printPlayers(receivingPlayers);
+        printPlayers(receivingPlayers, scoring);
         IO.println(String.format("Total: %.2f PPG", receiving));
 
         if (receiving > giving) {
@@ -71,15 +73,38 @@ public class Main {
         }
     }
 
+    /** Lets the user choose a fantasy scoring format. */
+    public static int getScoringFormat() {
+        while (true) {
+            IO.println("Choose a scoring format:");
+            IO.println("1. Standard");
+            IO.println("2. Half-PPR");
+            IO.println("3. Full-PPR");
+
+            IO.print("Enter your choice: ");
+            String choice = IO.readln();
+
+            if (choice.equals("1")) {
+                return 1;
+            } else if (choice.equals("2")) {
+                return 2;
+            } else if (choice.equals("3")) {
+                return 3;
+            } else {
+                IO.println("Invalid choice. Try again.");
+            }
+        }
+    }
+
     /** Displays each player's name, position, and average fantasy points. */
-    public static void printPlayers(ArrayList<Player> sidePlayers) {
+    public static void printPlayers(ArrayList<Player> sidePlayers, int scoring) {
         for (int i = 0; i < sidePlayers.size(); i++) {
             Player player = sidePlayers.get(i);
 
             IO.println(String.format("%s (%s): %.2f PPG",
                     player.getName(),
                     player.getPosition(),
-                    player.getAveragePoints()));
+                    player.getAveragePoints(scoring)));
         }
     }
 
@@ -160,7 +185,8 @@ public class Main {
 
     /** Gets players on one side of a trade and calculates their total value. */
     public static double getSideValue(ArrayList<Player> players, String side,
-            ArrayList<Player> selectedPlayers, ArrayList<Player> sidePlayers) {
+            ArrayList<Player> selectedPlayers, ArrayList<Player> sidePlayers,
+            int scoring) {
         int count = getPlayerCount(side);
 
         double total = 0;
@@ -179,7 +205,7 @@ public class Main {
             } else {
                 selectedPlayers.add(player);
                 sidePlayers.add(player);
-                total += player.getAveragePoints();
+                total += player.getAveragePoints(scoring);
                 added++;
 
                 IO.println(player.getName() + " added!");
