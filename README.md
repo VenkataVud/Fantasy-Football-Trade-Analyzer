@@ -69,7 +69,7 @@ Example values are illustrative and may differ from the actual CSV data.
 - [x] Calculate trade values
 - [x] Display trade recommendations
 - [x] Add input validation and duplicate checking
-- [ ] Add different fantasy scoring formats
+- [x] Add different fantasy scoring formats
 - [ ] Automatically update NFL statistics
 - [ ] Create a website interface
 
