@@ -33,18 +33,28 @@ public class Main {
         } catch (IOException e) {
             IO.println("Error reading CSV file.");
         }
-        IO.print("Enter a player name: ");
-        String name = IO.readln();
+        if (players.isEmpty()) {
+            IO.println("No player data available.");
+            return;
+        }
 
-        Player player = findPlayer(players, name);
+        IO.println("=== Fantasy Football Trade Analyzer ===");
 
-        if (player != null) {
-            IO.println("Player: " + player.getName());
-            IO.println("Position: " + player.getPosition());
-            IO.println("Total Fantasy Points: $.2f" + player.getFantasyPoints());
-            IO.println("Average Fantasy Points: " + player.getAveragePoints());
+        double giving = getSideValue(players, "you giving away");
+        double receiving = getSideValue(players, "you receiving");
+
+        IO.println();
+        IO.println("=== Trade Results ===");
+
+        IO.println(String.format("You Give: %.2f PPG", giving));
+        IO.println(String.format("You Receive: %.2f PPG", receiving));
+
+        if (receiving > giving) {
+            IO.println("Recommendation: Accept the trade!");
+        } else if (giving > receiving) {
+            IO.println("Recommendation: Reject the trade!");
         } else {
-            IO.println("Player not found.");
+            IO.println("Recommendation: The trade is even!");
         }
     }
 
@@ -85,6 +95,33 @@ public class Main {
         }
 
         return null;
+    }
+
+    // Gets players on one side of a trade and calculates their total value.
+    public static double getSideValue(ArrayList<Player> players, String side) {
+        IO.print("How many players are " + side + "? ");
+        int count = Integer.parseInt(IO.readln());
+
+        double total = 0;
+        int added = 0;
+
+        while (added < count) {
+            IO.print("Enter player name: ");
+            String name = IO.readln();
+
+            Player player = findPlayer(players, name);
+
+            if (player != null) {
+                total += player.getAveragePoints();
+                added++;
+
+                IO.println(player.getName() + " added!");
+            } else {
+                IO.println("Player not found. Try again.");
+            }
+        }
+
+        return total;
     }
 
 }
