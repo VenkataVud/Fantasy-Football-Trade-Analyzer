@@ -24,19 +24,16 @@ The program loads NFL player statistics from a CSV file. Users enter the players
 1. Install Java JDK 25 or newer.
 2. Open Terminal and run:
 
-```bash
 git clone https://github.com/VenkataVud/Fantasy-Football-Trade-Analyzer.git
 cd Fantasy-Football-Trade-Analyzer
 mkdir -p out
-javac -d out src/*.java
+javac -d out src/\*.java
 java -cp out Main
-```
 
 Make sure `data/player_stats.csv` is included in the project.
 
 ## Example Input and Output
 
-```text
 Loaded 1842 players.
 === Fantasy Football Trade Analyzer ===
 How many players are you giving away? 1
@@ -57,7 +54,6 @@ Jaxson Dart (QB): 18.20 PPG
 Total: 18.20 PPG
 
 Recommendation: Accept the trade!
-```
 
 ## Roadmap
 
