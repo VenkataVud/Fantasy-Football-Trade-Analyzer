@@ -59,8 +59,6 @@ Total: 18.20 PPG
 Recommendation: Accept the trade!
 ```
 
-Example values are illustrative and may differ from the actual CSV data.
-
 ## Roadmap
 
 - [x] Load NFL player statistics
@@ -75,4 +73,4 @@ Example values are illustrative and may differ from the actual CSV data.
 
 ## Demo
 
-Video walkthrough:
+Video walkthrough: https://youtu.be/SPW9qxOjC8A
